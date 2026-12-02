@@ -1,6 +1,6 @@
 import json
 
-with open("input.json", encoding="utf-8") as f:
+with open("./001/input.json", encoding="utf-8") as f:
   data = json.load(f)
 
 list = data["input"]
