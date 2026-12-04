@@ -14,19 +14,36 @@ for item in list:
     repetition[item] = 1
 
 higher = 0
+lower = 0
 for key in repetition:
   if repetition[key] > higher:
     higher = repetition[key]
+  if repetition[key] < lower:
+    lower = repetition[key]
 
-limit = higher
-repeating = []
+higherLimit = higher
+lowerLimit = lower
+higherRepeating = []
+lowerRepeating = []
 
-while len(repeating) < 3 and limit >=0:
-  repeating = []
+while len(higherRepeating) < 3 and higherLimit >=0:
+  higherRepeating = []
   for key in repetition:
-    if repetition[key] >= limit:
-      repeating.append(key)
-  limit -= 1
+    if repetition[key] >= higherLimit:
+      higherRepeating.append(key)
+  higherLimit -= 1
 
-print("The three higher values is: ", repeating)
-print("The response is: ", repeating[0] * repeating[1] * repeating[2])
+while len(lowerRepeating) < 3 and lowerLimit >=0:
+  lowerRepeating = []
+  for key in repetition:
+    if repetition[key] <= lowerLimit:
+      lowerRepeating.append(key)
+  lowerLimit += 1
+
+print("The three higher values is: ", higherRepeating)
+print("The response is: ", higherRepeating[0] * higherRepeating[1] * higherRepeating[2])
+
+## pt 02
+print("lower limit", lowerLimit)
+print("The three lower values is: ", lowerRepeating)
+print("The response is: ", lowerRepeating[0] * lowerRepeating[1] * lowerRepeating[2])
